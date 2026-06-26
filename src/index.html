@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Notes App - aplikasi catatan berbasis RESTful API dengan vanilla JavaScript, Web Component, dan dukungan tema terang/gelap."
+    />
+    <meta name="theme-color" content="#6366f1" />
+    <title>Notes App</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <app-bar brand="Notes App"></app-bar>
+
+    <main class="app-main">
+      <section class="app-section" aria-label="Tambah catatan baru">
+        <h2 class="app-section__title">Buat Catatan Baru</h2>
+        <note-form></note-form>
+      </section>
+
+      <section class="app-section" aria-label="Daftar catatan">
+        <h2 class="app-section__title" id="list-title">Catatan Aktif</h2>
+        <note-tabs></note-tabs>
+        <notes-list></notes-list>
+      </section>
+    </main>
+
+    <note-footer brand="Notes App"></note-footer>
+
+    <loading-indicator></loading-indicator>
+  </body>
+</html>

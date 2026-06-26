@@ -1,0 +1,83 @@
+/*
+ * Gaya global & kerangka layout aplikasi (app shell).
+ * Komponen UI lain dirender sebagai Web Component dengan style terisolasi di
+ * shadow DOM masing-masing; berkas ini hanya menangani reset, body, dan grid
+ * halaman.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-base);
+  color: var(--color-text);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  transition: var(--theme-transition);
+  /* Latar berlapis: gradien dasar + dua sorotan radial yang lembut */
+  background:
+    radial-gradient(
+      circle at 0% 0%,
+      var(--color-bg-accent) 0%,
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 100% 0%,
+      var(--color-bg-glow) 0%,
+      transparent 38%
+    ),
+    var(--color-bg);
+  background-attachment: fixed;
+}
+
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.app-section__title {
+  margin: 0 0 var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-heading);
+  letter-spacing: -0.01em;
+}
+
+/* Aksen batang kecil di kiri judul section */
+.app-section__title::before {
+  content: '';
+  width: 4px;
+  height: 1.1em;
+  border-radius: var(--radius-full);
+  background: var(--gradient-brand);
+}
+
+@media (max-width: 600px) {
+  .app-main {
+    padding: var(--space-6) var(--space-3);
+    gap: var(--space-6);
+  }
+
+  .app-section__title {
+    font-size: 1.15rem;
+  }
+}

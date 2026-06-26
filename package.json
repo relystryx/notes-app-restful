@@ -1,0 +1,40 @@
+{
+  "name": "notes-app",
+  "version": "1.0.0",
+  "description": "Aplikasi catatan dengan vanilla JavaScript dan Web Component native, dibundel menggunakan Webpack.",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "webpack --config webpack.prod.js",
+    "start-dev": "webpack serve --config webpack.dev.js --open",
+    "format": "prettier --write \"src/**/*.{js,css,html}\"",
+    "format:check": "prettier --check \"src/**/*.{js,css,html}\""
+  },
+  "keywords": [
+    "notes",
+    "web-component",
+    "custom-elements",
+    "shadow-dom",
+    "vanilla-javascript",
+    "webpack",
+    "css-grid"
+  ],
+  "author": "Vian Haryadi",
+  "license": "MIT",
+  "dependencies": {
+    "animejs": "^3.2.2",
+    "sweetalert2": "^11.14.5"
+  },
+  "devDependencies": {
+    "css-loader": "^7.1.2",
+    "html-webpack-plugin": "^5.6.3",
+    "prettier": "^3.4.2",
+    "style-loader": "^4.0.0",
+    "webpack": "^5.97.1",
+    "webpack-cli": "^6.0.1",
+    "webpack-dev-server": "^5.2.0",
+    "webpack-merge": "^6.0.1"
+  }
+}

@@ -1,0 +1,103 @@
+/*
+ * Design token aplikasi.
+ * Token statis (spacing, radius, tipografi) hidup di :root; token warna
+ * dipisah per tema (terang sebagai default, gelap via [data-theme='dark']).
+ * Semua custom property menembus shadow boundary sehingga setiap Web Component
+ * cukup memakai var(...) dan otomatis mengikuti tema yang aktif.
+ */
+
+:root {
+  /* Skala spacing seragam (kelipatan 4px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Radius sudut */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
+
+  /* Tipografi */
+  --font-base:
+    'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Lebar konten maksimum */
+  --content-max: 1120px;
+
+  /* Brand tetap konsisten di kedua tema */
+  --color-primary: #6366f1;
+  --color-primary-dark: #4f46e5;
+  --gradient-brand: linear-gradient(
+    135deg,
+    #6366f1 0%,
+    #8b5cf6 50%,
+    #a855f7 100%
+  );
+
+  /* Transisi global agar perpindahan tema terasa halus */
+  --theme-transition:
+    background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+/* ---------- Tema terang (default) ---------- */
+:root,
+[data-theme='light'] {
+  --color-bg: #eef1f8;
+  --color-bg-accent: #e0e7ff;
+  --color-bg-glow: #ede9fe;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+
+  --color-primary-soft: #eef2ff;
+
+  --color-heading: #0f172a;
+  --color-text: #1e293b;
+  --color-text-muted: #64748b;
+  --color-text-subtle: #94a3b8;
+
+  --color-border: #e2e8f0;
+  --color-disabled: #cbd5e1;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fef2f2;
+
+  --color-overlay: rgba(15, 23, 42, 0.35);
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 16px 40px rgba(79, 70, 229, 0.14);
+}
+
+/* ---------- Tema gelap ---------- */
+[data-theme='dark'] {
+  --color-bg: #0b1120;
+  --color-bg-accent: #1e1b4b;
+  --color-bg-glow: #312e81;
+  --color-surface: #161f33;
+  --color-surface-muted: #1e293b;
+
+  --color-primary: #818cf8;
+  --color-primary-dark: #a5b4fc;
+  --color-primary-soft: rgba(129, 140, 248, 0.16);
+
+  --color-heading: #f1f5f9;
+  --color-text: #e2e8f0;
+  --color-text-muted: #94a3b8;
+  --color-text-subtle: #64748b;
+
+  --color-border: #2a3650;
+  --color-disabled: #475569;
+  --color-danger: #f87171;
+  --color-danger-soft: rgba(248, 113, 113, 0.14);
+
+  --color-overlay: rgba(2, 6, 23, 0.6);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
